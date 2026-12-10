@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Innovate What Matters | Carlos González</title>
+  <meta name="description" content="Innovate What Matters: entiende el problema, identifica tus recursos y prueba una solución con un piloto. Taller de Carlos González.">
+  <meta property="og:title" content="Innovate What Matters | Carlos González">
+  <meta property="og:description" content="Innovate What Matters: entiende el problema, identifica tus recursos y prueba una solución con un piloto. Taller de Carlos González.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230C1829'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'>CG</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:      #0C1829;
+      --ink-mid:  #3D5166;
+      --ink-dim:  #7A8D9F;
+      --accent:   #B8945A;
+      --bg:       #F7F5F1;
+      --bg-soft:  #EFECE6;
+      --white:    #FFFFFF;
+      --dark:     #0C1829;
+      --dark-mid: #162236;
+      --dark-hi:  #1D2E44;
+      --rule:     rgba(12,24,41,.07);
+      --rule-m:   rgba(12,24,41,.13);
+      --t:        .22s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    @media(min-width:640px){ .wrap{ padding: 0 2.5rem; } }
+    @media(min-width:1024px){ .wrap{ padding: 0 3.5rem; } }
+
+    /* ── TYPE ── */
+    .label {
+      font-family: 'Inter', sans-serif;
+      font-size: .58rem; letter-spacing: .28em; text-transform: uppercase;
+      font-weight: 500; color: var(--ink-dim); display: block;
+    }
+    .label-light { color: rgba(255,255,255,.3); }
+    .section-label { margin-bottom: 1rem; }
+
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 600; line-height: 1.07; letter-spacing: -.04em;
+      color: var(--ink);
+    }
+    .section-heading-light { color: #fff; }
+    .section-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem; line-height: 1.8; color: var(--ink-mid);
+      margin-top: .9rem; max-width: 56ch;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .67rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      padding: 1rem 2.4rem; border: none; cursor: pointer; border-radius: 1px;
+      transition: var(--t); white-space: nowrap;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--dark-mid); transform: translateY(-1px); box-shadow: 0 10px 32px rgba(12,24,41,.22); }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-white:hover { background: var(--bg); transform: translateY(-1px); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .62s ease, transform .62s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      background: var(--rule); border-radius: 20px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: .57rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: .3rem .75rem; border-radius: 16px; border: none; cursor: pointer;
+      background: transparent; color: var(--ink-dim); transition: var(--t);
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(247,245,241,.96); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--rule); transition: box-shadow var(--t);
+    }
+    .nav.scrolled { box-shadow: 0 2px 28px rgba(12,24,41,.07); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    @media(min-width:640px){ .nav-inner{ padding: 0 2.5rem; } }
+    @media(min-width:1024px){ .nav-inner{ padding: 0 3.5rem; } }
+
+    .nav-logo { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+    .nav-logo-mark {
+      width: 32px; height: 32px; background: var(--ink); border-radius: 1px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-size: .72rem; font-weight: 700; color: #fff;
+    }
+    .nav-logo-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .88rem; font-weight: 600; color: var(--ink); letter-spacing: -.02em;
+    }
+    .nav-links { display: none; align-items: center; gap: 1.75rem; }
+    @media(min-width:1100px){ .nav-links{ display: flex; } }
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-size: .61rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; white-space:nowrap;
+      color: var(--ink-mid); transition: color var(--t);
+    }
+    .nav-link:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+    .nav-cta { display: none; }
+    @media(min-width:640px){ .nav-cta{ display: inline-flex; } }
+
+    .mob-btn {
+      background: none; border: none; cursor: pointer; padding: .4rem;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .mob-btn span { display: block; width: 22px; height: 1.5px; background: var(--ink); border-radius: 1px; }
+    @media(min-width:1100px){ .mob-btn{ display: none; } }
+
+    .mob-nav {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: var(--bg); flex-direction: column;
+    }
+    .mob-nav.open { display: flex; }
+    .mob-nav-top {
+      height: 64px; border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem;
+    }
+    .mob-close {
+      background: none; border: 1px solid var(--rule); width: 34px; height: 34px;
+      cursor: pointer; font-size: .85rem; display: flex; align-items: center; justify-content: center;
+      color: var(--ink); border-radius: 1px;
+    }
+    .mob-nav-links { flex: 1; display: flex; flex-direction: column; padding: 2.5rem 1.5rem; overflow-y: auto; }
+    .mob-nav-link {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 600;
+      color: var(--ink-mid); padding: .85rem 0; border-bottom: 1px solid var(--rule);
+      transition: color var(--t); letter-spacing: -.03em;
+    }
+    .mob-nav-link:hover { color: var(--ink); }
+    .mob-nav-foot { padding: 1.5rem; border-top: 1px solid var(--rule); }
+
+    @media(min-width:1100px){ .nav-links { gap:clamp(.85rem, 1.55vw, 1.3rem); } .nav-cta { padding-inline:1.3rem; } }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,.06); padding: 4.5rem 0 3rem; }
+    .footer-projects {
+      display: grid; grid-template-columns: 1fr; gap: 3rem;
+      padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 2rem;
+    }
+    @media(min-width:768px){ .footer-projects{ grid-template-columns: repeat(3, 1fr); gap: 3.5rem; } }
+
+    .fp-title { font-family: 'Space Grotesk', sans-serif; font-size: .88rem; font-weight: 600; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; }
+    .fp-desc { font-family: 'Inter', sans-serif; font-size: .76rem; line-height: 1.6; color: rgba(255,255,255,.32); margin-bottom: 1.4rem; max-width: 24ch; }
+    .fp-links { display: flex; flex-direction: column; gap: .55rem; }
+    .fp-link {
+      font-family: 'Inter', sans-serif; font-size: .78rem; color: rgba(255,255,255,.4);
+      display: flex; align-items: center; gap: .6rem; transition: color var(--t);
+    }
+    .fp-link:hover { color: rgba(255,255,255,.8); }
+    .fp-link img {
+      width: 14px; height: 14px; object-fit: contain;
+      filter: brightness(0) invert(1); opacity: .38; transition: opacity var(--t); flex-shrink: 0;
+    }
+    .fp-link:hover img { opacity: .72; }
+
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem;
+    }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: .62rem; letter-spacing: .07em; color: rgba(255,255,255,.2); }
+
+
+    /* ── I18N ── */
+    [data-lang="en"] { display: none; }
+    .lang-en [data-lang="es"] { display: none; }
+    .lang-en [data-lang="en"] { display: revert; }
+    .lang-en .nav-cta[data-lang="en"] { display: none; }
+    @media(min-width:640px){ .lang-en .nav-cta[data-lang="en"] { display: inline-flex; } }
+    .workshop { padding-top:64px; }
+    .workshop-hero { background:var(--dark); color:#fff; border-bottom:3px solid var(--accent); }
+    .workshop-hero-inner { padding-top:clamp(3.5rem,7vw,7rem); padding-bottom:clamp(3rem,5vw,5rem); }
+    .workshop-hero .label { color:var(--accent); font-size:.7rem; }
+    .workshop h1 { font:600 clamp(2.6rem,7.5vw,6.2rem)/.98 'Space Grotesk',sans-serif; letter-spacing:-.055em; margin:1rem 0 1.4rem; }
+    .workshop-lead { max-width:58ch; color:var(--bg-soft); line-height:1.75; }
+    .workshop-map { display:flex; gap:clamp(.55rem,2vw,1.7rem); align-items:center; margin-top:2.25rem; color:var(--bg); }
+    .workshop-map > span { border-top:1px solid var(--accent); padding:.65rem 0 0; min-width:0; font-size:clamp(.77rem,2vw,1rem); }
+    .workshop-map b { color:var(--accent); font-size:.75rem; font-weight:500; margin-right:.3rem; }
+    .workshop-map i { color:var(--accent); font-style:normal; padding-top:.5rem; }
+    .workshop-content { padding-top:clamp(3rem,7vw,6rem); padding-bottom:clamp(3rem,7vw,6rem); }
+    .workshop-steps { margin:1.5rem 0 2.5rem; list-style:none; }
+    .workshop-steps li { border-top:1px solid var(--rule-m); padding:1.65rem 0; display:grid; grid-template-columns:clamp(2.5rem,8vw,6rem) minmax(0,1fr); }
+    .workshop-steps li:last-child { border-bottom:1px solid var(--rule-m); }
+    .workshop-step-num { color:var(--ink-mid); font:500 clamp(1rem,3vw,1.65rem)/1.15 'Space Grotesk',sans-serif; }
+    .workshop-tag { color:var(--ink-mid); text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; font-weight:600; }
+    .workshop-steps h3, .workshop-case h2 { font:600 1.45rem/1.2 'Space Grotesk',sans-serif; margin:.45rem 0 .6rem; }
+    .workshop-steps p:not(.workshop-tag), .workshop-case p:not(.workshop-tag) { font-size:.95rem; line-height:1.7; color:var(--ink-mid); max-width:68ch; }
+    .workshop-case { border-left:3px solid var(--accent); background:var(--bg-soft); padding:clamp(1.3rem,3vw,2.25rem); }
+    .workshop-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem 2rem; margin-top:2rem; }
+    .workshop-back { text-decoration:underline; text-underline-offset:.25rem; font-size:.9rem; }
+  </style>
+</head>
+<body class="lang-es">
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-mark">CG</div>
+        <div class="nav-logo-name">Carlos González</div>
+      </a>
+      <nav class="nav-links">
+        <a href="/#who"     class="nav-link" data-lang="es">Qui&#233;n soy</a>
+        <a href="/#who"     class="nav-link" data-lang="en">About</a>
+        <a href="/#how"     class="nav-link" data-lang="es">C&#243;mo te puedo ayudar</a>
+        <a href="/#how"     class="nav-link" data-lang="en">How I help</a>
+        <a href="/#formats" class="nav-link" data-lang="es">Experiencia</a>
+        <a href="/#formats" class="nav-link" data-lang="en">Experience</a>
+        <a href="/#talks"   class="nav-link" data-lang="es">Ponencias</a>
+        <a href="/#talks"   class="nav-link" data-lang="en">Talks</a>
+        <a href="/#orgs"    class="nav-link" data-lang="es">Colaboraciones</a>
+        <a href="/#orgs"    class="nav-link" data-lang="en">Collaborations</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="langEs">ES</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <a href="https://calendar.app.google/zpNPySHREwgpucff7" target="_blank" rel="noopener"
+           class="btn btn-dark nav-cta" data-lang="es">Agenda una llamada</a>
+        <a href="https://calendar.app.google/zpNPySHREwgpucff7" target="_blank" rel="noopener"
+           class="btn btn-dark nav-cta" data-lang="en">Book a call</a>
+      </div>
+      <button class="mob-btn" id="mobBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div class="mob-nav" id="mobNav">
+    <div class="mob-nav-top">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink);">Carlos González</div>
+      <button class="mob-close" id="mobClose">&#x2715;</button>
+    </div>
+    <div class="mob-nav-links">
+      <a href="/#who"     class="mob-nav-link" data-lang="es">Qui&#233;n soy</a>
+      <a href="/#who"     class="mob-nav-link" data-lang="en">About</a>
+      <a href="/#how"     class="mob-nav-link" data-lang="es">C&#243;mo te puedo ayudar</a>
+      <a href="/#how"     class="mob-nav-link" data-lang="en">How I help</a>
+      <a href="/#formats" class="mob-nav-link" data-lang="es">Experiencia</a>
+      <a href="/#formats" class="mob-nav-link" data-lang="en">Experience</a>
+      <a href="/#talks"   class="mob-nav-link" data-lang="es">Ponencias</a>
+      <a href="/#talks"   class="mob-nav-link" data-lang="en">Talks</a>
+      <a href="/#orgs"    class="mob-nav-link" data-lang="es">Colaboraciones</a>
+      <a href="/#orgs"    class="mob-nav-link" data-lang="en">Collaborations</a>
+    </div>
+    <div class="mob-nav-foot">
+      <a href="https://calendar.app.google/zpNPySHREwgpucff7" target="_blank" rel="noopener"
+         class="btn btn-dark" style="justify-content:center;width:100%;" data-lang="es">Agenda una llamada</a>
+      <a href="https://calendar.app.google/zpNPySHREwgpucff7" target="_blank" rel="noopener"
+         class="btn btn-dark" style="justify-content:center;width:100%;margin-top:.75rem;" data-lang="en">Book a call</a>
+    </div>
+  </div>
+
+  <main class="workshop">
+    <header class="workshop-hero">
+      <div class="wrap workshop-hero-inner">
+        <p class="label"><span data-lang="es">Taller práctico</span><span data-lang="en">Practical workshop</span></p>
+        <h1>Innovate What Matters</h1>
+        <p class="workshop-lead" data-lang="es">El método que transforma oportunidades en valor. Aprende a entender qué necesita tu cliente, elegir dónde invertir tus recursos y probar una idea antes de escalarla.</p>
+        <p class="workshop-lead" data-lang="en">A method for turning opportunities into value. Learn to find out what your customers need, decide where to invest your resources and test an idea before scaling it.</p>
+        <div class="workshop-map" aria-hidden="true">
+          <span><b>01</b><span data-lang="es">Problema</span><span data-lang="en">Problem</span></span><i>→</i>
+          <span><b>02</b><span data-lang="es">Recursos</span><span data-lang="en">Resources</span></span><i>→</i>
+          <span><b>03</b><span data-lang="es">Piloto</span><span data-lang="en">Pilot</span></span>
+        </div>
+      </div>
+    </header>
+    <section class="workshop-content wrap">
+      <h2 class="section-heading"><span data-lang="es">Del problema al piloto</span><span data-lang="en">From problem to pilot</span></h2>
+      <ol class="workshop-steps">
+        <li><div class="workshop-step-num" aria-hidden="true">01</div><div>
+          <p class="workshop-tag">Jobs to Be Done</p>
+          <h3><span data-lang="es">Entiende el problema</span><span data-lang="en">Understand the problem</span></h3>
+          <p data-lang="es">Antes de proponer una solución, identifica en qué situación está tu cliente, qué quiere hacer y qué resultado espera. La pregunta no es qué compra, sino para qué lo necesita.</p>
+          <p data-lang="en">Before proposing a solution, identify the customer’s situation, what they want to do and what outcome they expect. Ask what they need to achieve, rather than what they want to buy.</p>
+        </div></li>
+        <li><div class="workshop-step-num" aria-hidden="true">02</div><div>
+          <p class="workshop-tag"><span data-lang="es">Matriz de recursos e impacto</span><span data-lang="en">Resource and impact matrix</span></p>
+          <h3><span data-lang="es">Identifica tus recursos</span><span data-lang="en">Identify your resources</span></h3>
+          <p data-lang="es">Compara opciones según el tiempo, el presupuesto y las capacidades disponibles. Contrasta lo que exige cada opción con el impacto que puede generar y elige cuál vale la pena probar primero.</p>
+          <p data-lang="en">Compare options based on the time, budget and skills available. Weigh what each option takes against its potential impact and choose which one to test first.</p>
+        </div></li>
+        <li><div class="workshop-step-num" aria-hidden="true">03</div><div>
+          <p class="workshop-tag">Lean Startup</p>
+          <h3><span data-lang="es">Prueba con un piloto</span><span data-lang="en">Run a pilot</span></h3>
+          <p data-lang="es">Define una hipótesis, construye una versión mínima y pruébala con clientes. Mide el resultado y usa lo que aprendas para decidir si escalar, ajustar o cambiar de rumbo.</p>
+          <p data-lang="en">Set a hypothesis, build a minimal version and test it with customers. Measure the result and use what you learn to decide whether to scale, adjust or change direction.</p>
+        </div></li>
+      </ol>
+      <aside class="workshop-case">
+        <p class="workshop-tag"><span data-lang="es">Caso práctico</span><span data-lang="en">Case study</span></p>
+        <h2><span data-lang="es">El caso de Alex</span><span data-lang="en">Alex’s case</span></h2>
+        <p data-lang="es">Alex ofrece diseño web a pequeños negocios y necesita aumentar sus ingresos. Comparamos tres caminos: anuncios, contenido orgánico y vender un servicio adicional a clientes actuales. La primera prueba: ofrecer mantenimiento web a diez clientes durante una semana y medir los contratos y la facturación.</p>
+        <p data-lang="en">Alex designs websites for small businesses and needs to grow his revenue. We compare three options: paid ads, organic content and selling an additional service to current customers. The first test: offer website maintenance to ten customers over a week and track contracts and revenue.</p>
+      </aside>
+      <div class="workshop-actions">
+        <a class="btn btn-dark" href="/#contact"><span data-lang="es">Hablemos del taller</span><span data-lang="en">Let’s talk about the workshop</span></a>
+        <a class="workshop-back" href="/#talks"><span aria-hidden="true">←</span> <span data-lang="es">Ver todas las ponencias</span><span data-lang="en">See all talks</span></a>
+      </div>
+    </section>
+  </main>
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-projects">
+
+        <div>
+          <div class="fp-title">Carlos González</div>
+          <p class="fp-desc" data-lang="es">Speaker, docente y emprendedor. Innovaci&#243;n, IA y emprendimiento con perspectiva global.</p>
+          <p class="fp-desc" data-lang="en">Speaker, lecturer and entrepreneur. Innovation, AI and entrepreneurship with a global perspective.</p>
+          <div class="fp-links">
+            <a href="https://www.linkedin.com/in/carlos-glz" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_linkedin.png" alt="LinkedIn">LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="fp-title">Studio 779</div>
+          <p class="fp-desc" data-lang="es">Estudio de interiorismo y de productos que impulsan la productividad de espacios creativos.</p>
+          <p class="fp-desc" data-lang="en">Interior design and product studio that drives productivity in creative spaces.</p>
+          <div class="fp-links">
+            <a href="https://studio779.design" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_www.png" alt="Web">studio779.design
+            </a>
+            <a href="https://www.instagram.com/studio_779/" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_instagram.png" alt="Instagram">@studio_779
+            </a>
+            <a href="https://www.tiktok.com/@studio.779" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_Tiktok.png" alt="TikTok">@studio.779
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="fp-title">Clairo</div>
+          <p class="fp-desc" data-lang="es">Un ecosistema de servicios que conecta empresas, organizaciones y equipos a desarrollar capacidades future-ready.</p>
+          <p class="fp-desc" data-lang="en">A services ecosystem connecting companies, organizations and teams to develop future-ready capabilities.</p>
+          <div class="fp-links">
+            <a href="https://www.clairo.es" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_www.png" alt="Web">clairo.es
+            </a>
+            <a href="https://instagram.com/clairo_es" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_instagram.png" alt="Instagram">@clairo_es
+            </a>
+            <a href="https://tiktok.com/@clairo_es" target="_blank" rel="noopener" class="fp-link">
+              <img src="/Logo_Tiktok.png" alt="TikTok">@clairo_es
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&#169; 2025 &middot; carlosglz.io</p>
+        <a href="mailto:carlos.gonzalez@clairo.es"
+           style="font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.06em;color:rgba(255,255,255,.2);transition:color .22s;"
+           onmouseover="this.style.color='rgba(255,255,255,.55)'"
+           onmouseout="this.style.color='rgba(255,255,255,.2)'">
+          carlos.gonzalez@clairo.es
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    const mobBtn   = document.getElementById('mobBtn');
+    const mobNav   = document.getElementById('mobNav');
+    const mobClose = document.getElementById('mobClose');
+    const openNav  = () => { mobNav.classList.add('open'); document.body.style.overflow = 'hidden'; };
+    const closeNav = () => { mobNav.classList.remove('open'); document.body.style.overflow = ''; };
+    mobBtn.addEventListener('click', openNav);
+    mobClose.addEventListener('click', closeNav);
+    mobNav.querySelectorAll('.mob-nav-link').forEach(l => l.addEventListener('click', closeNav));
+
+    const langEs = document.getElementById('langEs');
+    const langEn = document.getElementById('langEn');
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      langEs.classList.toggle('active', lang === 'es');
+      langEn.classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+      localStorage.setItem('cg-lang', lang);
+    }
+    langEs.addEventListener('click', () => setLang('es'));
+    langEn.addEventListener('click', () => setLang('en'));
+    const saved = localStorage.getItem('cg-lang');
+    if (saved) setLang(saved);
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), Math.min(idx, 4) * 75);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  </script>
+</body>
+</html>
