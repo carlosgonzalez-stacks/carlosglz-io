@@ -123,10 +123,10 @@
       font-size: .88rem; font-weight: 600; color: var(--ink); letter-spacing: -.02em;
     }
     .nav-links { display: none; align-items: center; gap: 1.75rem; }
-    @media(min-width:960px){ .nav-links{ display: flex; } }
+    @media(min-width:1100px){ .nav-links{ display: flex; } }
     .nav-link {
       font-family: 'Inter', sans-serif;
-      font-size: .61rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase;
+      font-size: .61rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; white-space:nowrap;
       color: var(--ink-mid); transition: color var(--t);
     }
     .nav-link:hover { color: var(--ink); }
@@ -139,7 +139,7 @@
       display: flex; flex-direction: column; gap: 5px;
     }
     .mob-btn span { display: block; width: 22px; height: 1.5px; background: var(--ink); border-radius: 1px; }
-    @media(min-width:960px){ .mob-btn{ display: none; } }
+    @media(min-width:1100px){ .mob-btn{ display: none; } }
 
     .mob-nav {
       display: none; position: fixed; inset: 0; z-index: 200;
@@ -567,6 +567,63 @@
     .press-card:hover .press-desc { color: rgba(255,255,255,.65); }
     .press-img { width: calc(100% + 3.5rem); margin: -2rem -1.75rem .4rem; max-width: none; aspect-ratio: 16/9; object-fit: cover; }
 
+    /* ── TALKS / PONENCIAS ── */
+    .talks { padding: 6rem 0; margin-top: clamp(2.5rem, 6vw, 5rem); background: var(--dark); scroll-margin-top: 64px; }
+    #contact { scroll-margin-top: 64px; }
+    @media(max-width:640px){ .talks{ padding: 4rem 0; } }
+    .talks-header { margin-bottom: 3.5rem; }
+    .talks-sub { color: rgba(255,255,255,.76); }
+    .talks-topics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; list-style: none; }
+    .talks-topic {
+      font-family: 'Inter', sans-serif; font-size: .58rem; font-weight: 500;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.14);
+      padding: .45rem 1rem; border-radius: 1px;
+    }
+    .talks-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12);
+    }
+    @media(min-width:760px){ .talks-grid{ grid-template-columns: repeat(3,1fr); } }
+    .talk-card { background: var(--dark); display: flex; flex-direction: column; transition: background var(--t); }
+    .talk-card:focus-within { background: var(--dark-hi); }
+    .talk-card-art { aspect-ratio: 2.5; display:flex; align-items: center; justify-content:space-between; gap:1rem; padding:1.1rem clamp(1.2rem,2.7vw,2rem); background:var(--dark-mid); border-bottom:1px solid rgba(255,255,255,.12); color:var(--accent); }
+    .talk-card-art--choice { background:var(--dark-hi); color:var(--accent); }
+    .talk-card-art--evolve { background:var(--dark-mid); color:var(--accent); }
+    .talk-card-art > span { font:500 clamp(1.6rem,3vw,2.5rem)/1 'Space Grotesk',sans-serif; }
+    .talk-card-art svg { width:min(54%,160px); stroke:currentColor; stroke-width:1.6; }
+    .talk-card-art circle { fill:var(--dark-mid); }
+    .talk-card-body { padding: 1.9rem 1.75rem 2rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+    .talk-card-tag {
+      font-family: 'Inter', sans-serif; font-size: .56rem; letter-spacing: .2em;
+      text-transform: uppercase; font-weight: 600; color: var(--accent);
+    }
+    .talk-card-title {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600;
+      line-height: 1.25; letter-spacing: -.02em; color: #fff;
+    }
+    .talk-card-desc { font-family: 'Inter', sans-serif; font-size: .82rem; line-height: 1.7; color: rgba(255,255,255,.76); }
+    .talk-card-link {
+      margin-top: auto; padding-top: .9rem;
+      font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500;
+      color: rgba(255,255,255,.85); transition: color var(--t);
+    }
+    a.talk-card-link { align-self:flex-start; text-decoration:underline; text-underline-offset:.3em; font-size:.84rem; }
+    a.talk-card-link:hover { color: #fff; }
+    .talks a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    @media(min-width:1100px){ .nav-links { gap:clamp(.85rem, 1.55vw, 1.3rem); } .nav-cta { padding-inline:1.3rem; } }
+    @media(max-width:460px){ .talks-note { padding:1.4rem; } .talks-note .btn { white-space:normal; padding:1rem 1.25rem; } }
+    .talks-note {
+      margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      border: 1px solid rgba(255,255,255,.12); padding: 1.75rem 2rem;
+    }
+    .talks-note-text {
+      font-family: 'Inter', sans-serif; font-size: .86rem; line-height: 1.7;
+      color: rgba(255,255,255,.78); max-width: 52ch; margin-top: .45rem;
+    }
+    .talks-note-text strong { color: #fff; font-weight: 600; }
+
     /* ── I18N ── */
     [data-lang="en"] { display: none; }
     .lang-en [data-lang="es"] { display: none; }
@@ -591,6 +648,8 @@
         <a href="#how"     class="nav-link" data-lang="en">How I help</a>
         <a href="#formats" class="nav-link" data-lang="es">Experiencia</a>
         <a href="#formats" class="nav-link" data-lang="en">Experience</a>
+        <a href="#talks"   class="nav-link" data-lang="es">Ponencias</a>
+        <a href="#talks"   class="nav-link" data-lang="en">Talks</a>
         <a href="#orgs"    class="nav-link" data-lang="es">Colaboraciones</a>
         <a href="#orgs"    class="nav-link" data-lang="en">Collaborations</a>
       </nav>
@@ -623,6 +682,8 @@
       <a href="#how"     class="mob-nav-link" data-lang="en">How I help</a>
       <a href="#formats" class="mob-nav-link" data-lang="es">Experiencia</a>
       <a href="#formats" class="mob-nav-link" data-lang="en">Experience</a>
+      <a href="#talks"   class="mob-nav-link" data-lang="es">Ponencias</a>
+      <a href="#talks"   class="mob-nav-link" data-lang="en">Talks</a>
       <a href="#orgs"    class="mob-nav-link" data-lang="es">Colaboraciones</a>
       <a href="#orgs"    class="mob-nav-link" data-lang="en">Collaborations</a>
     </div>
@@ -954,6 +1015,63 @@
       </div>
 
     </div><!-- /.formats-wrap -->
+  </section>
+
+  <!-- Ponencias -->
+  <section class="talks" id="talks">
+    <div class="wrap">
+      <header class="talks-header">
+        <h2 class="section-heading section-heading-light"><span data-lang="es">Ponencias</span><span data-lang="en">Talks</span></h2>
+        <p class="section-sub talks-sub" data-lang="es">Comparto métodos y casos para tomar mejores decisiones, desde entender un problema hasta probar una idea.</p>
+        <p class="section-sub talks-sub" data-lang="en">I share methods and case studies for making better decisions, from understanding a problem to testing an idea.</p>
+        <ul class="talks-topics">
+          <li class="talks-topic" data-lang="es">Innovación con o sin IA</li>
+          <li class="talks-topic" data-lang="en">Innovation with or without AI</li>
+          <li class="talks-topic" data-lang="es">Desarrollo personal y profesional</li>
+          <li class="talks-topic" data-lang="en">Personal and professional development</li>
+          <li class="talks-topic" data-lang="es">Emprendimiento y negocios</li>
+          <li class="talks-topic" data-lang="en">Entrepreneurship and business</li>
+        </ul>
+      </header>
+      <div class="talks-grid">
+        <article class="talk-card">
+          <div class="talk-card-art talk-card-art--method" aria-hidden="true"><span>01</span><svg viewBox="0 0 160 80" fill="none"><path d="M10 63H53V40H98V17H150"/><circle cx="10" cy="63" r="5"/><circle cx="53" cy="40" r="5"/><circle cx="98" cy="17" r="5"/><path d="m143 10 7 7-7 7"/></svg></div>
+          <div class="talk-card-body">
+            <div class="talk-card-tag"><span data-lang="es">Innovación · Taller práctico</span><span data-lang="en">Innovation · Practical workshop</span></div>
+            <h3 class="talk-card-title">Innovate What Matters</h3>
+            <p class="talk-card-desc" data-lang="es">Un método en tres etapas: entender el problema, elegir dónde invertir tus recursos y probar una solución con un piloto.</p>
+            <p class="talk-card-desc" data-lang="en">A three-step method: understand the problem, decide where to invest your resources and test a solution with a pilot.</p>
+            <a class="talk-card-link" href="/ponencias/innovate-what-matters/"><span data-lang="es">Explorar el taller</span><span data-lang="en">Explore the workshop</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="talk-card">
+          <div class="talk-card-art talk-card-art--choice" aria-hidden="true"><span>02</span><svg viewBox="0 0 160 80" fill="none"><path d="M10 40H54 M54 40C76 40 78 12 105 12H145 M54 40H145 M54 40C76 40 78 68 105 68H145"/><circle cx="54" cy="40" r="5"/><circle cx="145" cy="12" r="5"/><circle cx="145" cy="40" r="5"/><circle cx="145" cy="68" r="5"/></svg></div>
+          <div class="talk-card-body">
+            <div class="talk-card-tag"><span data-lang="es">Innovación · IA</span><span data-lang="en">Innovation · AI</span></div>
+            <h3 class="talk-card-title"><span data-lang="es">La innovación no siempre lleva IA</span><span data-lang="en">Innovation doesn’t always need AI</span></h3>
+            <p class="talk-card-desc" data-lang="es">Un reto, tres caminos. Cómo decidir cuándo la IA aporta valor y cuándo conviene probar otra solución antes de escalar.</p>
+            <p class="talk-card-desc" data-lang="en">One challenge, three paths. How to tell when AI adds value and when it makes sense to test another solution before scaling.</p>
+          </div>
+        </article>
+        <article class="talk-card">
+          <div class="talk-card-art talk-card-art--evolve" aria-hidden="true"><span>03</span><svg viewBox="0 0 160 80" fill="none"><path d="m10 69 38-28 29 14 34-31 39-15"/><circle cx="10" cy="69" r="5"/><circle cx="48" cy="41" r="5"/><circle cx="77" cy="55" r="5"/><circle cx="111" cy="24" r="5"/><circle cx="150" cy="9" r="5"/></svg></div>
+          <div class="talk-card-body">
+            <div class="talk-card-tag"><span data-lang="es">Liderazgo · Microsip</span><span data-lang="en">Leadership · Microsip</span></div>
+            <h3 class="talk-card-title"><span data-lang="es">¿Qué es evolucionar?</span><span data-lang="en">What does it mean to evolve?</span></h3>
+            <p class="talk-card-desc" data-lang="es">Una charla que di en Microsip sobre liderazgo, experiencia de cliente y cómo identificar oportunidades.</p>
+            <p class="talk-card-desc" data-lang="en">A talk I gave at Microsip about leadership, customer experience and how to spot opportunities.</p>
+          </div>
+        </article>
+      </div>
+      <div class="talks-note">
+        <div>
+          <h3 class="talk-card-title"><span data-lang="es">Una ponencia a medida</span><span data-lang="en">A talk tailored to your event</span></h3>
+          <p class="talks-note-text" data-lang="es">Cuéntame quién estará en la sala y qué quieres que se lleve. Puedo adaptar el tema, los ejemplos y el formato a tu audiencia.</p>
+          <p class="talks-note-text" data-lang="en">Tell me who will be in the room and what you want them to take away. I can adapt the topic, examples and format to your audience.</p>
+        </div>
+        <a class="btn btn-white" href="#contact"><span data-lang="es">Hablemos de tu evento</span><span data-lang="en">Let’s talk about your event</span></a>
+      </div>
+    </div>
   </section>
 
   <!-- ── ORGANIZACIONES ── -->
@@ -1294,4 +1412,4 @@
     document.querySelectorAll('.reveal').forEach(r => io.observe(r));
   </script>
 </body>
-      </html>
+           </html>
