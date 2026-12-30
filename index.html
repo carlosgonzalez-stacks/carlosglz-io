@@ -630,7 +630,83 @@
     .lang-en [data-lang="en"] { display: revert; }
     .lang-en .nav-cta[data-lang="en"] { display: none; }
     @media(min-width:640px){ .lang-en .nav-cta[data-lang="en"] { display: inline-flex; } }
-  </style>
+  
+    /* ── Mentorías ───────────────────────────────────────────── */
+    .mentorias { padding: 6rem 0; background: var(--bg-soft); }
+    .mentorias-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .mentorias-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .mentorias-head .section-sub { max-width: 34rem; margin-top: .9rem; }
+    .mentorias-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .mentoria-card {
+      background: var(--white); border: 1px solid var(--rule-m); border-radius: 18px;
+      padding: 1.9rem 1.6rem 1.7rem; display: flex; flex-direction: column;
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+    }
+    .mentoria-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(12,24,41,.09); border-color: rgba(184,148,90,.45); }
+    .mentoria-card h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 600;
+      line-height: 1.25; letter-spacing: -.02em; color: var(--ink); margin: 0 0 .2rem;
+    }
+    .mentoria-price {
+      font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 600;
+      letter-spacing: -.045em; color: var(--ink); margin: 1.1rem 0 .15rem; line-height: 1;
+    }
+    .mentoria-price span { font-size: .82rem; font-weight: 500; letter-spacing: 0; color: var(--ink-dim); margin-left: .35rem; }
+    .mentoria-price .amt { font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: inherit; margin-left: 0; }
+    .mentoria-desc { font-family: 'Inter', sans-serif; font-size: .84rem; line-height: 1.6; color: var(--ink-mid); margin-top: .85rem; }
+    .mentoria-card .mentoria-cta {
+      margin-top: auto; padding-top: 1.4rem; font-family: 'Inter', sans-serif;
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); text-decoration: none;
+    }
+    .mentoria-card .mentoria-cta::after { content: ' →'; }
+    .mentoria-ico { width: 30px; height: 30px; color: var(--accent); margin-bottom: 1rem; }
+    .mentoria-ico svg { width: 100%; height: 100%; }
+
+    .mentorias-cta {
+      margin-top: 1.25rem; background: var(--white); border: 1px solid var(--rule-m); border-radius: 18px;
+      padding: 1.7rem 1.9rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 1.4rem; flex-wrap: wrap;
+    }
+    .mentorias-cta p {
+      font-family: 'Inter', sans-serif; font-size: .92rem; line-height: 1.65;
+      color: var(--ink-mid); margin: 0; max-width: 34rem;
+    }
+    .mentorias-cta .btn { flex-shrink: 0; }
+    .mentorias-cta .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .mentorias-valor {
+      margin-top: 1.25rem; background: var(--dark); border-radius: 20px;
+      padding: 2.6rem 2.4rem; display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem;
+      align-items: center;
+    }
+    .mentorias-valor .label { color: rgba(255,255,255,.42); }
+    .mentoria-pregunta {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 500; line-height: 1.25; letter-spacing: -.03em; color: #fff; margin: .9rem 0 1rem;
+    }
+    .mentoria-respuesta { font-family: 'Inter', sans-serif; font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.72); }
+    .mentoria-respuesta strong { color: #fff; font-weight: 600; }
+    .mentoria-dif {
+      border-left: 1px solid rgba(255,255,255,.14); padding-left: 2.5rem;
+    }
+    .mentoria-dif p { font-family: 'Inter', sans-serif; font-size: .92rem; line-height: 1.7; color: rgba(255,255,255,.72); }
+    .mentoria-dif .mentoria-dif-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+    .mentoria-dif .mentoria-dif-tags span {
+      font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.8);
+      border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: .4rem .8rem;
+    }
+    @media (max-width: 900px) {
+      .mentorias-valor { grid-template-columns: 1fr; gap: 1.8rem; padding: 2rem 1.6rem; }
+      .mentoria-dif { border-left: 0; border-top: 1px solid rgba(255,255,255,.14); padding-left: 0; padding-top: 1.8rem; }
+      .mentorias { padding: 4rem 0; }
+    }
+    @media (max-width: 640px) {
+      .mentorias-cta { padding: 1.5rem 1.4rem; }
+      .mentorias-cta .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; padding: 1rem 1.2rem; }
+    }
+</style>
 </head>
 <body class="lang-es">
 
@@ -647,7 +723,9 @@
         <a href="#how"     class="nav-link" data-lang="es">C&#243;mo te puedo ayudar</a>
         <a href="#how"     class="nav-link" data-lang="en">How I help</a>
         <a href="#formats" class="nav-link" data-lang="es">Experiencia</a>
+        <a href="#mentorias" class="nav-link" data-lang="es">Mentorías</a>
         <a href="#formats" class="nav-link" data-lang="en">Experience</a>
+        <a href="#mentorias" class="nav-link" data-lang="en">Mentoring</a>
         <a href="#talks"   class="nav-link" data-lang="es">Ponencias</a>
         <a href="#talks"   class="nav-link" data-lang="en">Talks</a>
         <a href="#orgs"    class="nav-link" data-lang="es">Colaboraciones</a>
@@ -681,7 +759,9 @@
       <a href="#how"     class="mob-nav-link" data-lang="es">C&#243;mo te puedo ayudar</a>
       <a href="#how"     class="mob-nav-link" data-lang="en">How I help</a>
       <a href="#formats" class="mob-nav-link" data-lang="es">Experiencia</a>
+      <a href="#mentorias" class="mob-nav-link" data-lang="es">Mentorías</a>
       <a href="#formats" class="mob-nav-link" data-lang="en">Experience</a>
+      <a href="#mentorias" class="mob-nav-link" data-lang="en">Mentoring</a>
       <a href="#talks"   class="mob-nav-link" data-lang="es">Ponencias</a>
       <a href="#talks"   class="mob-nav-link" data-lang="en">Talks</a>
       <a href="#orgs"    class="mob-nav-link" data-lang="es">Colaboraciones</a>
@@ -1018,7 +1098,104 @@
   </section>
 
   <!-- Ponencias -->
-  <section class="talks" id="talks">
+  
+  <!-- ── MENTORÍAS ─────────────────────────────────────────── -->
+  <section class="mentorias" id="mentorias">
+    <div class="mentorias-wrap">
+      <div class="mentorias-head reveal">
+        <div>
+          <p class="label section-label" data-lang="es">Mentorías</p>
+          <p class="label section-label" data-lang="en">Mentoring</p>
+          <h2 class="section-heading" data-lang="es">Una hora conmigo, tu negocio en el centro</h2>
+          <h2 class="section-heading" data-lang="en">An hour with me, your business at the centre</h2>
+          <p class="section-sub" data-lang="es">Trabajas directamente conmigo, con tu caso sobre la mesa. Elige el formato que encaja con el momento en el que estás y sal con algo que puedas usar al día siguiente.</p>
+          <p class="section-sub" data-lang="en">You work directly with me, with your own case on the table. Pick the format that fits where you are right now, and leave with something you can use the next day.</p>
+        </div>
+      </div>
+
+      <div class="mentorias-grid">
+
+        <article class="mentoria-card reveal">
+          <div class="mentoria-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 data-lang="es">Mentoría estratégica individual</h3>
+          <h3 data-lang="en">One-to-one strategic mentoring</h3>
+          <p class="mentoria-price"><span class="amt">90 USD</span><span data-lang="es">/hora</span><span data-lang="en">/hour</span></p>
+          <p class="mentoria-desc" data-lang="es">Traes tu negocio y sales con las decisiones tomadas: dónde estás, qué mueve la aguja y qué haces la semana siguiente.</p>
+          <p class="mentoria-desc" data-lang="en">Bring your business and leave with the decisions made: where you stand, what moves the needle and what you do next week.</p>
+          <a href="#contact" class="mentoria-cta" data-lang="es">Reservar</a>
+          <a href="#contact" class="mentoria-cta" data-lang="en">Book</a>
+        </article>
+
+        <article class="mentoria-card reveal">
+          <div class="mentoria-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3 data-lang="es">Sesión intensiva de 90 minutos</h3>
+          <h3 data-lang="en">90-minute intensive session</h3>
+          <p class="mentoria-price"><span class="amt">150 USD</span><span data-lang="es">/sesión</span><span data-lang="en">/session</span></p>
+          <p class="mentoria-desc" data-lang="es">Tienes 90 minutos para entrar en el detalle: desmontamos el problema, ordenamos prioridades y te vas con un plan de acción cerrado.</p>
+          <p class="mentoria-desc" data-lang="en">You get 90 minutes to go into detail: we take the problem apart, order your priorities and you leave with a closed action plan.</p>
+          <a href="#contact" class="mentoria-cta" data-lang="es">Reservar</a>
+          <a href="#contact" class="mentoria-cta" data-lang="en">Book</a>
+        </article>
+
+        <article class="mentoria-card reveal">
+          <div class="mentoria-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="6" height="14" rx="1.5"/><rect x="9.5" y="4" width="6" height="17" rx="1.5"/><rect x="16" y="10" width="5" height="11" rx="1.5"/></svg></div>
+          <h3 data-lang="es">Pack de 5 sesiones</h3>
+          <h3 data-lang="en">5-session pack</h3>
+          <p class="mentoria-price"><span class="amt">450 USD</span><span data-lang="es">5 sesiones</span><span data-lang="en">5 sessions</span></p>
+          <p class="mentoria-desc" data-lang="es">No te quedas solo con el plan: lo revisamos sesión a sesión, lo ajustamos con lo que va pasando y lo llevamos hasta que avance de verdad.</p>
+          <p class="mentoria-desc" data-lang="en">You are not left alone with the plan: we review it session by session, adjust it as things change and carry it until it really moves.</p>
+          <a href="#contact" class="mentoria-cta" data-lang="es">Reservar</a>
+          <a href="#contact" class="mentoria-cta" data-lang="en">Book</a>
+        </article>
+
+        <article class="mentoria-card reveal">
+          <div class="mentoria-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3 data-lang="es">Mentoría mensual para CEOs</h3>
+          <h3 data-lang="en">Monthly mentoring for CEOs</h3>
+          <p class="mentoria-price"><span class="amt" data-lang="es">750 USD</span><span class="amt" data-lang="en">750 USD</span><span data-lang="es">/mes</span><span data-lang="en">/month</span></p>
+          <p class="mentoria-desc" data-lang="es">Tienes un mes a tu lado: cuatro sesiones, con preparación y seguimiento, para tomar las decisiones que no se pueden dejar para mañana.</p>
+          <p class="mentoria-desc" data-lang="en">You get a month by your side: four sessions, with preparation and follow-up, to make the decisions that cannot wait until tomorrow.</p>
+          <a href="#contact" class="mentoria-cta" data-lang="es">Reservar</a>
+          <a href="#contact" class="mentoria-cta" data-lang="en">Book</a>
+        </article>
+
+      </div>
+
+      <div class="mentorias-cta reveal">
+        <p data-lang="es">Cuéntame en qué punto está tu negocio y te digo qué formato te encaja mejor. Sin compromiso.</p>
+        <p data-lang="en">Tell me where your business stands and I will tell you which format fits you best. No strings attached.</p>
+        <a href="https://wa.me/34625136358" target="_blank" rel="noopener" class="btn btn-dark">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.13-.42-2.15-1.33-.8-.71-1.33-1.59-1.48-1.89-.15-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.37.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.84.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.55 0 8.25 3.7 8.25 8.24 0 4.54-3.7 8.24-8.25 8.24z"/></svg>
+          <span data-lang="es">Hablemos por WhatsApp</span><span data-lang="en">Message me on WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="mentorias-valor reveal">
+        <div>
+          <p class="label" data-lang="es">Lo que te llevas</p>
+          <p class="label" data-lang="en">What you get</p>
+          <p class="mentoria-pregunta" data-lang="es">90 USD y una hora: ¿qué te llevas a casa?</p>
+          <p class="mentoria-pregunta" data-lang="en">90 USD and one hour: what do you take home?</p>
+          <p class="mentoria-respuesta" data-lang="es"><strong>Un plan, no una conversación.</strong> Antes de la sesión analizo tu negocio, y al terminar te vas con decisiones concretas y un plan de acción: lo que haces después, en qué orden y con qué recursos.</p>
+          <p class="mentoria-respuesta" data-lang="en"><strong>A plan, not a conversation.</strong> Before the session I study your business, and when it ends you leave with concrete decisions and an action plan: what you do next, in what order and with what resources.</p>
+        </div>
+        <div class="mentoria-dif">
+          <p class="label" data-lang="es">Lo que no encuentras en otro sitio</p>
+          <p class="label" data-lang="en">What you won't find elsewhere</p>
+          <p data-lang="es">La combinación de estrategia, innovación, IA y conexiones empresariales internacionales, en la misma conversación y aplicada a tu caso.</p>
+          <p data-lang="en">The combination of strategy, innovation, AI and international business connections, in the same conversation and applied to your case.</p>
+          <div class="mentoria-dif-tags">
+            <span data-lang="es">Estrategia</span><span data-lang="en">Strategy</span>
+            <span data-lang="es">Innovación</span><span data-lang="en">Innovation</span>
+            <span data-lang="es">IA</span><span data-lang="en">AI</span>
+            <span data-lang="es">Conexiones internacionales</span><span data-lang="en">International connections</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="talks" id="talks">
     <div class="wrap">
       <header class="talks-header">
         <h2 class="section-heading section-heading-light"><span data-lang="es">Ponencias</span><span data-lang="en">Talks</span></h2>
